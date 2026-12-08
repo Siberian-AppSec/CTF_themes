@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+  {% if request.path == "/" %}
+    <section class="sn-home">
+      <div class="sn-home__stage">
+        <figure class="sn-home__goose">
+          <img
+            src="{{ url_for('views.themes', theme='SN-2026', path='img/goose-ninja-transparent.png') }}"
+            alt="Ninja Dojo goose"
+          >
+        </figure>
+
+        <div class="sn-home__copy">
+          <h1>{{ Configs.ctf_name }}</h1>
+          <p class="sn-home__lead">Ninja Dojo Capture the Flag</p>
+          <div class="sn-home__actions">
+            <a class="btn btn-primary btn-lg" href="{{ url_for('challenges.listing') }}">
+              <i class="fas fa-flag" aria-hidden="true"></i>
+              {% trans %}Challenges{% endtrans %}
+            </a>
+            <a class="btn btn-outline-primary btn-lg" href="{{ url_for('scoreboard.listing') }}">
+              <i class="fas fa-trophy" aria-hidden="true"></i>
+              {% trans %}Scoreboard{% endtrans %}
+            </a>
+          </div>
+          <div class="sn-home__credit">
+            <span>{{ Configs.ctf_name }}</span>
+            <a href="https://ctfd.io">
+              {% trans %}Powered by CTFd{% endtrans %}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  {% else %}
+    <div class="container sn-page">
+      {{ content | safe }}
+    </div>
+  {% endif %}
+{% endblock %}
+
+{% block scripts %}
+  {{ Assets.js("assets/js/page.js") }}
+{% endblock %}

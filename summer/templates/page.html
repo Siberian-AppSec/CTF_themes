@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+  {% if request.path == "/" %}
+    <section class="summer-home">
+      <div class="summer-home__hero">
+        <div class="container">
+          <p class="summer-home__eyebrow">SHIFT CTF</p>
+          <h1>{{ Configs.ctf_name or "SHIFT CTF" }}</h1>
+          <p class="summer-home__lead">{{ Configs.ctf_description or "Solve challenges, earn points, and climb the scoreboard." }}</p>
+          <div class="summer-home__actions">
+            <a class="btn btn-primary" href="{{ url_for('challenges.listing') }}">
+              <i class="fas fa-flag me-2"></i>{% trans %}Challenges{% endtrans %}
+            </a>
+            <a class="btn btn-outline-primary" href="{{ url_for('scoreboard.listing') }}">
+              <i class="fas fa-trophy me-2"></i>{% trans %}Scoreboard{% endtrans %}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="container summer-home__grid">
+        <a class="summer-home__card" href="{{ url_for('challenges.listing') }}">
+          <span class="summer-home__icon"><i class="fas fa-terminal"></i></span>
+          <strong>Challenges</strong>
+          <span>Web, crypto, mobile, and more.</span>
+        </a>
+        <a class="summer-home__card" href="{{ url_for('scoreboard.listing') }}">
+          <span class="summer-home__icon"><i class="fas fa-chart-line"></i></span>
+          <strong>Scoreboard</strong>
+          <span>Track points and rankings.</span>
+        </a>
+        {% if not authed() %}
+          <a class="summer-home__card" href="{{ url_for('auth.login') }}">
+            <span class="summer-home__icon"><i class="fas fa-user-check"></i></span>
+            <strong>Login</strong>
+            <span>Sign in to submit flags.</span>
+          </a>
+        {% else %}
+          <a class="summer-home__card" href="{{ url_for('users.private') }}">
+            <span class="summer-home__icon"><i class="fas fa-user-circle"></i></span>
+            <strong>Profile</strong>
+            <span>Review your solves.</span>
+          </a>
+        {% endif %}
+      </div>
+    </section>
+  {% else %}
+    <div class="container summer-page">
+      {{ content | safe }}
+    </div>
+  {% endif %}
+{% endblock %}
+
+{% block scripts %}
+  {{ Assets.js("assets/js/page.js") }}
+{% endblock %}

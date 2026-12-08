@@ -1,0 +1,817 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --beach-rust: #b94708;
+  --beach-sand: #dfb25d;
+  --beach-cream: #f3e6d2;
+  --beach-foam: #8fc9d8;
+  --beach-water: #4cacc0;
+  --beach-water-dark: #16899d;
+  --beach-ink: #283247;
+  --beach-muted: #687286;
+  --beach-line: rgba(40, 50, 71, 0.12);
+  --beach-card: rgba(255, 252, 246, 0.96);
+  --beach-shadow: 0 14px 34px rgba(87, 71, 50, 0.14);
+}
+
+html {
+  min-height: 100%;
+  background: var(--beach-water-dark);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--beach-ink);
+  font-family: "Manrope", "Noto Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  letter-spacing: 0;
+  background:
+    radial-gradient(circle at 12% 86%, rgba(143, 201, 216, 0.2), transparent 28%),
+    radial-gradient(circle at 86% 16%, rgba(223, 178, 93, 0.18), transparent 24%),
+    linear-gradient(180deg, #fffaf1 0%, var(--beach-cream) 100%);
+}
+
+html:has(.summer-home),
+body:has(.summer-home) {
+  overflow: hidden;
+  min-height: 100%;
+  background:
+    url("/themes/summer/static/img/summer-hero.png") center top / cover no-repeat fixed;
+}
+
+a {
+  color: var(--beach-water-dark);
+}
+
+.container {
+  max-width: 1180px;
+}
+
+.navbar {
+  top: 0;
+  right: 0;
+  left: 0;
+  width: 100%;
+  min-height: 72px;
+  padding: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 252, 246, 0.98) 0%, rgba(255, 252, 246, 0.95) 78%, rgba(255, 252, 246, 0.78) 100%) !important;
+  border-bottom: 1px solid rgba(76, 172, 192, 0.16);
+  box-shadow: 0 10px 26px rgba(87, 71, 50, 0.08);
+  backdrop-filter: blur(14px);
+}
+
+.navbar .container {
+  min-height: 72px;
+  gap: 1.25rem;
+}
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-width: 224px;
+  margin-right: 1rem;
+  font-weight: 800;
+}
+
+.shift-logo {
+  display: block;
+  width: 224px;
+  min-width: 224px;
+  height: auto;
+}
+
+.navbar-collapse {
+  min-width: 0;
+}
+
+.navbar-nav {
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.navbar-toggler {
+  border-color: rgba(76, 172, 192, 0.36) !important;
+}
+
+.navbar-toggler-icon {
+  filter: invert(48%) sepia(55%) saturate(680%) hue-rotate(142deg) brightness(92%) contrast(90%);
+}
+
+.nav-link {
+  position: relative;
+  color: var(--beach-ink) !important;
+  font-weight: 800;
+  white-space: nowrap;
+  border-radius: 8px;
+  padding: 0.5rem 0.65rem !important;
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.nav-link i {
+  color: #7b8494;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+  color: var(--beach-rust) !important;
+  background: rgba(223, 178, 93, 0.18);
+  transform: translateY(-1px);
+}
+
+.nav-link:hover i,
+.nav-link:focus i {
+  color: var(--beach-rust);
+}
+
+.dropdown-menu {
+  border: 1px solid var(--beach-line);
+  border-radius: 8px;
+  background: #fffaf1;
+  box-shadow: var(--beach-shadow);
+}
+
+main[role="main"] {
+  flex: 0 0 auto;
+  min-height: 0;
+  padding-top: 72px;
+}
+
+body:has(.summer-home) main[role="main"] {
+  flex: 1 0 auto;
+  height: calc(100vh - 72px);
+  min-height: calc(100vh - 72px);
+  overflow: hidden;
+  background: transparent;
+}
+
+main[role="main"]::before {
+  content: "";
+  position: fixed;
+  top: 72px;
+  right: 0;
+  left: 0;
+  z-index: 1029;
+  height: 26px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 252, 246, 0.72), rgba(255, 252, 246, 0));
+}
+
+.jumbotron {
+  position: relative;
+  margin: 0 0 1.25rem;
+  padding: 4rem 0 4rem;
+  color: #fff;
+  text-align: center;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(76, 172, 192, 0.96), rgba(143, 201, 216, 0.94)),
+    linear-gradient(180deg, #4cacc0, #8fc9d8);
+}
+
+.jumbotron .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 0.9rem;
+  color: #fff;
+  background: rgba(255, 252, 246, 0.2);
+  border: 1px solid rgba(255, 252, 246, 0.42);
+  border-radius: 8px;
+}
+
+.jumbotron h1 {
+  margin: 0;
+  color: #fffaf1;
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.jumbotron p {
+  margin-top: 0.8rem;
+  color: rgba(255, 250, 241, 0.94);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.summer-home {
+  position: relative;
+  margin-top: -72px;
+  height: 100vh;
+  min-height: 100vh;
+  padding-bottom: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    url("/themes/summer/static/img/summer-hero.png") center top / cover no-repeat;
+}
+
+.summer-home::before {
+  content: "";
+  position: absolute;
+  inset: -72px;
+  z-index: 0;
+  background:
+    url("/themes/summer/static/img/summer-hero.png") center top / cover no-repeat;
+  filter: blur(42px);
+  transform: scale(1.08);
+  opacity: 1;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0) 50%,
+    rgba(0, 0, 0, 0.14) 57%,
+    rgba(0, 0, 0, 0.48) 69%,
+    rgba(0, 0, 0, 0.86) 84%,
+    rgba(0, 0, 0, 1) 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0) 50%,
+    rgba(0, 0, 0, 0.14) 57%,
+    rgba(0, 0, 0, 0.48) 69%,
+    rgba(0, 0, 0, 0.86) 84%,
+    rgba(0, 0, 0, 1) 100%
+  );
+  pointer-events: none;
+}
+
+.summer-home::after {
+  display: none;
+}
+
+.summer-home__hero {
+  position: relative;
+  z-index: 1;
+  min-height: 61vh;
+  padding: 120px 0 72px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 252, 246, 0.2),
+      rgba(255, 252, 246, 0.04) 28%,
+      rgba(243, 230, 210, 0.08) 76%,
+      rgba(243, 230, 210, 0)
+    );
+}
+
+.summer-home__hero::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 150px;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(243, 230, 210, 0),
+      rgba(243, 230, 210, 0.14) 58%,
+      rgba(243, 230, 210, 0.04)
+    );
+}
+
+.summer-home__hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.summer-home__eyebrow {
+  display: inline-flex;
+  margin: 0 0 1rem;
+  padding: 0.55rem 0.85rem;
+  color: var(--beach-water-dark);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(255, 252, 246, 0.86);
+  border: 1px solid rgba(76, 172, 192, 0.26);
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(87, 71, 50, 0.1);
+}
+
+.summer-home h1 {
+  max-width: 900px;
+  margin: 0 auto;
+  color: var(--beach-ink);
+  font-size: clamp(2.8rem, 5.2vw, 4.55rem);
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+.summer-home__lead {
+  max-width: 760px;
+  margin: 1rem auto 0;
+  color: #334057;
+  font-size: 1.28rem;
+  font-weight: 700;
+  white-space: pre-line;
+}
+
+.summer-home__actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.55rem;
+}
+
+.summer-home__actions .btn {
+  padding: 0.85rem 1.2rem !important;
+}
+
+.summer-home__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: -1.65rem;
+  padding-bottom: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.summer-home__card {
+  display: grid;
+  gap: 0.45rem;
+  min-height: 126px;
+  padding: 1.1rem 1.35rem;
+  color: var(--beach-ink);
+  text-decoration: none;
+  background: var(--beach-card);
+  border: 1px solid var(--beach-line);
+  border-radius: 8px;
+  box-shadow: var(--beach-shadow);
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.summer-home__card:hover {
+  color: var(--beach-ink);
+  border-color: rgba(185, 71, 8, 0.35);
+  transform: translateY(-2px);
+}
+
+.summer-home__card strong {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.summer-home__card span:last-child {
+  color: var(--beach-muted);
+}
+
+.summer-home__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--beach-water), var(--beach-rust));
+  border-radius: 8px;
+}
+
+.summer-page {
+  padding-top: 2rem;
+}
+
+.category-header h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  color: var(--beach-water-dark);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.category-header h3::before {
+  content: "\f024";
+  font-family: "Font Awesome 6 Free", "Font Awesome 5 Free";
+  font-weight: 900;
+  color: var(--beach-water);
+}
+
+.category-header h3::after {
+  content: "";
+  display: block;
+  width: 46px;
+  height: 3px;
+  margin-left: 0.45rem;
+  background: var(--beach-sand);
+  border-radius: 999px;
+}
+
+.challenge-button {
+  min-height: 136px;
+  padding: 1.05rem !important;
+  color: var(--beach-ink) !important;
+  background: var(--beach-card) !important;
+  border: 1px solid rgba(76, 172, 192, 0.3) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 10px 26px rgba(87, 71, 50, 0.1);
+  overflow: hidden;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease !important;
+}
+
+.challenge-button::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  background: linear-gradient(180deg, var(--beach-water), var(--beach-sand));
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.challenge-button:hover,
+.challenge-button:focus {
+  border-color: var(--beach-water) !important;
+  box-shadow: 0 16px 34px rgba(76, 172, 192, 0.18) !important;
+  transform: translateY(-3px) !important;
+}
+
+.challenge-button:hover::before,
+.challenge-button:focus::before {
+  opacity: 1;
+}
+
+.challenge-button .challenge-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-height: 76px;
+  align-content: center;
+  gap: 0.35rem;
+}
+
+.challenge-button .challenge-inner p {
+  margin: 0;
+  color: var(--beach-ink);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.challenge-button .challenge-inner span {
+  color: var(--beach-water-dark);
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.challenge-solved {
+  background: linear-gradient(135deg, rgba(143, 201, 216, 0.24), rgba(255, 252, 246, 0.96)) !important;
+  border-color: rgba(76, 172, 192, 0.52) !important;
+}
+
+.challenge-solved::before {
+  opacity: 1;
+}
+
+.solved-mark {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: #fff;
+  background: var(--beach-water-dark);
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.card,
+.modal-content {
+  border: 1px solid var(--beach-line) !important;
+  border-radius: 8px !important;
+  background: #fffaf1 !important;
+  box-shadow: var(--beach-shadow) !important;
+}
+
+.card-header,
+.modal-header {
+  color: var(--beach-ink) !important;
+  background: linear-gradient(90deg, rgba(143, 201, 216, 0.3), rgba(223, 178, 93, 0.18)) !important;
+  border-bottom: 1px solid var(--beach-line) !important;
+  border-radius: 8px 8px 0 0 !important;
+  font-weight: 800;
+}
+
+.modal-dialog {
+  max-width: 720px;
+}
+
+.modal {
+  z-index: 1080;
+}
+
+.modal-backdrop {
+  background-color: #1d2534 !important;
+}
+
+.modal-backdrop.show {
+  opacity: 0.68 !important;
+}
+
+#challenge-window .modal-dialog {
+  margin-top: 5rem;
+}
+
+.modal-content {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.modal-body {
+  position: relative;
+  z-index: 1;
+  padding: 1.25rem 2rem 2rem !important;
+  background: #fffaf1 !important;
+}
+
+.modal-body .nav-tabs {
+  margin: -1.25rem -2rem 1.5rem;
+  padding: 1.25rem 4.5rem 0 1.75rem;
+  border-bottom: 1px solid var(--beach-line);
+  background: #fffaf1;
+}
+
+.modal-body .tab-content,
+.modal-body .tab-pane {
+  background: #fffaf1;
+}
+
+.modal-body .nav-tabs .nav-link {
+  color: var(--beach-muted) !important;
+  background: #fffaf1 !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px 8px 0 0 !important;
+  transform: none;
+}
+
+.modal-body .nav-tabs .nav-link.active {
+  color: var(--beach-rust) !important;
+  border-color: var(--beach-line) var(--beach-line) #fffaf1 !important;
+}
+
+.modal-body h2,
+.modal-body h3 {
+  color: var(--beach-ink);
+  font-weight: 700;
+}
+
+.modal-body .challenge-name {
+  margin-top: 1rem;
+  font-size: 2.3rem;
+}
+
+.modal-body .challenge-value {
+  color: var(--beach-ink);
+  font-size: 1.9rem;
+  font-weight: 800;
+}
+
+.modal-body .challenge-desc {
+  display: block;
+  margin: 1.35rem 0;
+  color: var(--beach-ink);
+  font-size: 1rem;
+}
+
+.modal-body .challenge-ratings {
+  color: var(--beach-muted) !important;
+}
+
+.challenge-ratings [data-summer-rating] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 30px;
+  padding: 0.2rem 0.45rem;
+  color: var(--beach-muted);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.challenge-ratings [data-summer-rating]:hover,
+.challenge-ratings [data-summer-rating]:focus {
+  color: var(--beach-rust);
+  background: rgba(223, 178, 93, 0.2);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.modal-body input.form-control,
+.modal-body .btn {
+  min-height: 54px;
+}
+
+.modal-body .btn-close {
+  position: absolute;
+  top: 1.35rem;
+  right: 1.65rem;
+  z-index: 3;
+  width: 1rem;
+  height: 1rem;
+  opacity: 0.68;
+}
+
+.modal-body .btn-close:hover {
+  opacity: 1;
+}
+
+#challenge-submit {
+  color: #fff !important;
+  background: linear-gradient(135deg, var(--beach-water), var(--beach-water-dark)) !important;
+  border-color: transparent !important;
+  box-shadow: 0 10px 22px rgba(76, 172, 192, 0.18) !important;
+}
+
+.btn {
+  border-radius: 8px !important;
+  font-weight: 800 !important;
+}
+
+.btn-primary,
+.btn-info {
+  color: #fff !important;
+  background: linear-gradient(135deg, var(--beach-water), var(--beach-water-dark)) !important;
+  border-color: transparent !important;
+  box-shadow: 0 10px 22px rgba(76, 172, 192, 0.22) !important;
+}
+
+.btn-outline-primary,
+.btn-outline-info,
+.btn-outline-secondary {
+  color: var(--beach-water-dark) !important;
+  background: rgba(255, 250, 241, 0.86) !important;
+  border-color: rgba(76, 172, 192, 0.42) !important;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-info:hover,
+.btn-outline-secondary:hover {
+  color: #fff !important;
+  background: var(--beach-water-dark) !important;
+}
+
+.btn-success {
+  color: #fff !important;
+  background: linear-gradient(135deg, var(--beach-sand), var(--beach-rust)) !important;
+  border-color: transparent !important;
+}
+
+.form-control,
+.form-select {
+  color: var(--beach-ink) !important;
+  background-color: #fffdf8 !important;
+  border-color: rgba(40, 50, 71, 0.16) !important;
+  border-radius: 8px !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--beach-water) !important;
+  box-shadow: 0 0 0 0.2rem rgba(76, 172, 192, 0.2) !important;
+}
+
+.table {
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.table thead th {
+  color: var(--beach-ink) !important;
+  background: rgba(143, 201, 216, 0.28) !important;
+  border-bottom: 1px solid var(--beach-line) !important;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: rgba(255, 250, 241, 0.6) !important;
+}
+
+.table tbody tr:hover {
+  background-color: rgba(223, 178, 93, 0.14) !important;
+}
+
+.badge.bg-primary,
+.badge.bg-info {
+  background-color: var(--beach-water) !important;
+}
+
+.badge.bg-success {
+  background-color: var(--beach-water-dark) !important;
+}
+
+.alert {
+  border-radius: 8px !important;
+  border-width: 1px !important;
+}
+
+.spinner {
+  color: var(--beach-water-dark);
+}
+
+.footer {
+  flex: 0 0 auto;
+  position: relative;
+  margin-top: 2rem;
+  margin-bottom: 0;
+  padding: 1rem 0;
+  color: rgba(255, 250, 241, 0.88) !important;
+  background: linear-gradient(135deg, var(--beach-water), var(--beach-water-dark)) !important;
+}
+
+.footer a,
+.footer .text-muted {
+  position: relative;
+  z-index: 1;
+  color: rgba(255, 250, 241, 0.88) !important;
+}
+
+body:has(.summer-home) .footer {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    padding: 0.75rem 0 1rem;
+  }
+
+  .navbar-nav {
+    align-items: stretch;
+  }
+
+  .nav-link {
+    padding: 0.65rem 0.75rem !important;
+  }
+
+  .summer-home__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 575.98px) {
+  main[role="main"] {
+    padding-top: 64px;
+  }
+
+  body:has(.summer-home) main[role="main"] {
+    height: calc(100vh - 64px);
+    min-height: calc(100vh - 64px);
+  }
+
+  main[role="main"]::before {
+    top: 64px;
+  }
+
+  .navbar,
+  .navbar .container {
+    min-height: 64px;
+  }
+
+  .shift-logo {
+    width: 176px;
+    min-width: 176px;
+  }
+
+  .summer-home {
+    margin-top: -64px;
+  }
+
+  .summer-home__hero {
+    min-height: 58vh;
+    padding: 96px 0 68px;
+  }
+
+  .summer-home__lead,
+  .jumbotron p {
+    font-size: 1.05rem;
+  }
+}
+
+body:has(.footer) {
+  padding-bottom: 0 !important;
+}
